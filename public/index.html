@@ -724,6 +724,16 @@ html:not(.intro) .xm-snow{opacity:.35}
 /* v2.5: injured riders + sponsor lines that wrap */
 .fcard .cls.inj,.sheet-hero .cls:is(.inj){background:#B3202A!important;color:#fff!important}
 .spon[href*="stahlman"]>span:not(.band):not(.cta):not(.ed){white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+
+/* v2.5: snowfall over the opening screen (two layers, near and far) */
+html.intro .xm-snow{z-index:23;opacity:1}
+.xm-snow::before,.xm-snow::after{content:"";position:absolute;inset:-300px 0 0;pointer-events:none;background-repeat:repeat}
+.xm-snow::before{background-image:radial-gradient(4.5px 4.5px at 30px 40px,#fff 50%,transparent 60%),radial-gradient(3.5px 3.5px at 150px 120px,#fff 50%,transparent 60%),radial-gradient(5px 5px at 90px 210px,#fff 50%,transparent 60%),radial-gradient(3.8px 3.8px at 200px 280px,#fff 50%,transparent 60%);background-size:230px 300px;filter:drop-shadow(0 0 1.5px rgba(90,60,20,.35));animation:xmfall 9s linear infinite}
+.xm-snow::after{background-image:radial-gradient(2.6px 2.6px at 60px 70px,#fff 50%,transparent 60%),radial-gradient(2.2px 2.2px at 170px 30px,#fff 50%,transparent 60%),radial-gradient(2.8px 2.8px at 120px 190px,#fff 50%,transparent 60%);background-size:190px 240px;opacity:.85;animation:xmfall2 14s linear infinite}
+@keyframes xmfall{from{transform:translate(0,0)}to{transform:translate(40px,300px)}}
+@keyframes xmfall2{from{transform:translate(0,0)}to{transform:translate(-30px,240px)}}
+html:not(.intro) .xm-snow::before,html:not(.intro) .xm-snow::after{opacity:.45}
+@media (prefers-reduced-motion:reduce){.xm-snow::before,.xm-snow::after{animation:none}}
 </style>
 
 <section class="stage" id="stage" aria-label="GT Arenacross Championship">
@@ -1580,7 +1590,10 @@ let introDone=false,introP=0;
 function layoutPin(p){
   const vw=innerWidth,vh=innerHeight,big=Math.min(vw*.84,440);
   const safeTop=parseFloat(getComputedStyle(topBar).paddingTop)||0;
-  const e=p*p*(3-2*p),s=1+(ICON_W/big-1)*e,y=vh*.4+(safeTop+HEADER_H/2-vh*.4)*e;
+  /* start the logo in the open space between the greeting and the bottom labels */
+  let y0=vh*.4;const gEl=document.querySelector(".xm-greet"),mEl=document.querySelector(".stage-meta");
+  if(gEl&&mEl&&!introDone){const g=gEl.getBoundingClientRect().bottom,m=mEl.getBoundingClientRect().top;if(m>g)y0=(g+m)/2;}
+  const e=p*p*(3-2*p),s=1+(ICON_W/big-1)*e,y=y0+(safeTop+HEADER_H/2-y0)*e;
   pin.style.width=big+"px";
   pin.style.transform=`translateY(${y}px) translate(-50%,-50%) scale(${s})`;
   const o=Math.max(0,Math.min(1,(p-.55)/.45));
