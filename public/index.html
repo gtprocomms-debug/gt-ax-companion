@@ -745,6 +745,17 @@ html:not(.intro) .xm-snow::before,html:not(.intro) .xm-snow::after{opacity:.45}
 
 /* live tab: Red Line Oil logo in place of Sunoco */
 .live-in .sunoco.redline{width:min(260px,70%)}
+
+/* live tab: Listen Live (LiveView Timing on Mixlr) */
+.listen{border:2px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);border-radius:18px;overflow:hidden}
+.listen .li-head{display:flex;align-items:center;gap:12px;padding:14px 16px 12px;background:var(--red);color:#fff;border-bottom:2px solid var(--ink);text-shadow:none}
+.listen .li-head .mono{font-size:12px;letter-spacing:.18em;display:block}
+.listen h3{margin:2px 0 0;font-family:var(--f-head);font-weight:400;font-size:clamp(28px,8vw,38px);line-height:.92;letter-spacing:-.04em}
+.listen .li-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#fff;animation:blink 1.2s steps(2) infinite}
+.listen .li-sub{margin:12px 16px 10px;font-size:14px;color:var(--ink-2)}
+.listen .li-player{margin:0 12px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;line-height:0}
+.listen .li-player iframe{display:block;width:100%;height:200px;border:0}
+.listen .li-credit{display:block;margin:6px 16px 12px;font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
 </style>
 
 <section class="stage" id="stage" aria-label="GT Arenacross Championship">
@@ -891,6 +902,12 @@ html:not(.intro) .xm-snow::before,html:not(.intro) .xm-snow::after{opacity:.45}
       </div>
     </div>
     <p class="fine">Opens the official ResultsMX live timing in a new tab. Keep it open during the races; it updates on its own.</p>
+    <div class="listen" id="listenLive">
+      <div class="li-head"><span class="li-dot"></span><div><span class="mono">RACE NIGHT AUDIO</span><h3>Listen Live</h3></div></div>
+      <p class="li-sub">The announcers, live from the floor. Tap play below. Pop in earbuds in the stands.</p>
+      <div class="li-player"><iframe src="https://channel-15411.mixlr.com/embed" title="GT AX live audio on Mixlr" frameborder="0" scrolling="no" height="200" width="100%" loading="lazy" allow="autoplay"></iframe></div>
+      <a class="li-credit" href="https://mixlr.com/" target="_blank" rel="noopener">LiveView Timing is on Mixlr</a>
+    </div>
     <div class="race-order" id="raceOrder">
       <div class="ro-head"><span class="mono">TONIGHT</span><h3>Race Order</h3></div>
       <div class="ro-body"><p>The race-night schedule will be posted here before the gate drops.</p></div>
@@ -1913,6 +1930,7 @@ if(startView!=="home")finishIntro();else paintIntro(0);
   const tab=()=>{const t=location.hash.slice(1)||"home";if(t!==lastTab){lastTab=t;ev("tab_view",{tab:t});}};
   addEventListener("hashchange",tab);tab();
   if(typeof openRider==="function"){const o=openRider;openRider=function(r){try{ev("rider_bio_open",{rider_number:String(r&&r.n),rider_name:r&&r.name});}catch(e){}return o.apply(this,arguments);};}
+  addEventListener("blur",()=>{setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==="IFRAME"&&a.closest("#listenLive"))ev("listen_live_tap",{source:"mixlr"});},0);});
   const ad=document.querySelector(".adbreak");
   if(ad&&"IntersectionObserver" in window){let seen=false;new IntersectionObserver((es,ob)=>{es.forEach(x=>{if(x.isIntersecting&&!seen){seen=true;ev("ad_view",{sponsor:ad.getAttribute("aria-label")||"",placement:"home_break"});ob.disconnect();}});},{threshold:.6}).observe(ad);}
 })();
