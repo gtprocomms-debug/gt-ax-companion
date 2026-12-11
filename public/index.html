@@ -755,6 +755,11 @@ html:not(.intro) .xm-snow::before,html:not(.intro) .xm-snow::after{opacity:.45}
 .listen .li-sub{margin:12px 16px 10px;font-size:14px;color:var(--ink-2)}
 .listen .li-player{margin:0 12px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;line-height:0}
 .listen .li-player iframe{display:block;width:100%;height:200px;border:0}
+.results-live{margin-bottom:16px}
+.results-live .rx-box{margin:0 12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;overflow-x:auto;-webkit-overflow-scrolling:touch;min-height:80px;font-size:14px;color:var(--ink)}
+.results-live .rx-box table{width:100%;border-collapse:collapse}
+.results-live .rx-box td,.results-live .rx-box th{padding:6px 8px;border-bottom:1px solid #e5e5e5;text-align:left;white-space:nowrap}
+.results-live .rx-wait{margin:0;padding:18px 14px;line-height:1.4;opacity:.7}
 .listen .li-credit{display:block;margin:6px 16px 12px;font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
 </style>
 
@@ -902,6 +907,15 @@ html:not(.intro) .xm-snow::before,html:not(.intro) .xm-snow::after{opacity:.45}
       </div>
     </div>
     <p class="fine">Opens the official ResultsMX live timing in a new tab. Keep it open during the races; it updates on its own.</p>
+    <div class="listen results-live" id="resultsLive">
+      <div class="li-head"><span class="li-dot"></span><div><span class="mono">OFFICIAL RESULTSMX</span><h3>Live Results</h3></div></div>
+      <p class="li-sub">Running order and results, right here in the app. Updates on its own during the races.</p>
+      <div class="rx-box"><div id="race-results"><p class="rx-wait">Live results load here once timing is running.</p></div></div>
+      <script src="https://resultsmx.com/js/embed.js" defer
+        data-key="d9d62498bc2bf3a81a6378eca9391a22f8a2cea1cadf352d4d34e1bc4c400317"
+        data-site="elevated"
+        data-target="#race-results"></script>
+    </div>
     <div class="listen" id="listenLive">
       <div class="li-head"><span class="li-dot"></span><div><span class="mono">RACE NIGHT AUDIO</span><h3>Listen Live</h3></div></div>
       <p class="li-sub">The announcers, live from the floor. Tap play below. Pop in earbuds in the stands.</p>
