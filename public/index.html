@@ -758,6 +758,11 @@ html:not(.intro) .xm-snow::before,html:not(.intro) .xm-snow::after{opacity:.45}
 .results-live{margin:0 0 18px}
 .results-live iframe{display:block;width:100%;height:78vh;min-height:620px;border:2px solid var(--ink);border-radius:12px;background:#fff}
 .results-live .rx-direct{display:block;text-align:center;margin-top:8px;font-size:13px;color:var(--ink);opacity:.75}
+.results-live .rx-app{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;padding:22px 18px;border:2px solid var(--ink);border-radius:12px;background:#fff}
+.results-live .rx-app[hidden]{display:none}
+.results-live .rx-app b{font-size:17px;line-height:1.3}
+.results-live .rx-app small{font-size:12px;opacity:.65}
+.results-live .rx-open{display:block;width:100%;padding:18px;border-radius:12px;background:#B12A2E;color:#fff;font-weight:700;font-size:19px;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
 .listen .li-credit{display:block;margin:6px 16px 12px;font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
 </style>
 
@@ -908,7 +913,14 @@ html:not(.intro) .xm-snow::before,html:not(.intro) .xm-snow::after{opacity:.45}
     <div class="results-live" id="resultsLive">
       <iframe src="https://resultsmx.com/elevated/live.aspx" title="GT Arenacross Live Timing" loading="lazy"></iframe>
       <a class="rx-direct" href="https://resultsmx.com/elevated/live.aspx" target="_blank" rel="noopener">Not loading? Open Live Timing ↗</a>
+      <div class="rx-app" hidden>
+        <span class="mono">LIVE TIMING</span>
+        <b>Running order, lap times and gaps, updated live.</b>
+        <a class="rx-open" href="https://resultsmx.com/elevated/live.aspx" target="_blank" rel="noopener">Open Live Timing ↗</a>
+        <small>Opens on top of the app. Swipe down or tap Done to come back.</small>
+      </div>
     </div>
+    <script>(function(){var app=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(!app)return;var w=document.getElementById('resultsLive');var f=w.querySelector('iframe');if(f)f.remove();w.querySelector('.rx-direct').remove();var c=w.querySelector('.rx-app');c.hidden=false;c.querySelector('a').addEventListener('click',function(){try{ev('live_timing_open',{source:'home_screen_app'})}catch(e){}});})();</script>
     <div class="listen" id="listenLive">
       <div class="li-head"><span class="li-dot"></span><div><span class="mono">RACE NIGHT AUDIO</span><h3>Listen Live</h3></div></div>
       <p class="li-sub">The announcers, live from the floor. Tap play below. Pop in earbuds in the stands.</p>
