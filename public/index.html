@@ -886,6 +886,8 @@ button.tr:active,.row:active{background:var(--k2)!important;color:var(--w)!impor
 .sheet{background:var(--k);color:var(--w)}.scrim{background:rgba(0,0,0,.78)}
 .sheet-hero .id{background:var(--k)}.sheet-hero h3{color:var(--acid)}.sheet-hero .cls{background:var(--k);border:2px solid var(--acid);color:var(--acid)}
 .close,.close-bar{border:3px solid var(--acid)!important}.pull span{color:var(--acid)}.pull b{color:var(--w)}
+/* keep the flag on the hometown's line */
+.tr .nm small{display:block}.tr .nm small img{display:inline-block;vertical-align:-.5px;margin-right:6px}
 </style>
 
 <div id="crt" aria-hidden="true"><i class="phos"></i><i class="haze"></i><i class="scan"></i><i class="roll"></i><i class="osd">CH 05</i><i class="bloom"></i><i class="sh s1"></i><i class="sh s2"></i><i class="beam"></i><i class="warm"></i></div>
@@ -1098,84 +1100,81 @@ const featured=riders.filter(r=>!r.away).sort((a,b)=>(a.n??9999)-(b.n??9999));
 // Each row: [overall, number, name, hometown, heat position, heat #, semi/LCQ, moto 1, moto 2]
 // overall = null for riders who didn't make the main. "-" = didn't race it, "DNF" = did not finish.
 const ROUND={
-  label:"Round 3", event:"GT AX Round 3 · Pro", venue:"Lebanon, MO", date:"Dec 11, 2026", cls:"Open Pro", entries:30,
+  label:"Round 4", event:"GT AX Round 4 · Pro", venue:"Lebanon, MO", date:"Dec 12, 2026", cls:"Open Pro", entries:27,
   rows:[
-    [1, 460, "Michael Hicks", "Fenton, MO", 1, 2, "-", 1, 1],
-    [2, 3, "Cain Larson", "Ashland, WI", 2, 1, "-", 3, 2],
-    [3, 800, "Mike Alessi", "Hilliard, FL", 2, 3, "-", 4, 3],
-    [4, 6, "Ben Nelko", "Aliquippa, PA", 1, 3, "-", 5, 5],
-    [5, 151, "Carter Gordon", "Louisville, IL", 7, 2, 1, 6, 7],
-    [6, 188, "Eddie Norred", "Rockford, IL", 2, 2, "-", 10, 4],
-    [7, 700, "Brady Collins", "Wichita, KS", 3, 1, "-", 9, 6],
-    [8, 74, "Tucker Nelson", "Garnett, KS", 3, 3, "-", 7, 10],
-    [9, 55, "Dandre Roos", "Muscatine, IA", 3, 2, "-", 11, 8],
-    [10, 22, "Jayce Wolf", "Franklin, WI", 4, 1, "-", 8, 11],
-    [11, 60, "Cornelius Tøndel", "Norway", 1, 1, "-", 2, "DNF"],
-    [12, 33, "Sawyer Treadwell", "Tecumseh, OK", 5, 1, 1, 14, 9],
-    [13, 49, "Elijah Tetzlaff", "Oconomowoc, WI", 4, 3, "-", 12, 12],
-    [14, 299, "Cayden Leidigh", "Marion, IA", 4, 2, "-", 15, 13],
-    [15, 812, "Luke Dickey", "Caldwell, TX", 6, 3, 2, 16, 14],
-    [16, 873, "Ronnie Orres", "Fort Dodge, IA", 6, 1, 2, 13, "DNF"],
-    [null, 994, "Andrew Meyer", "Aliquippa, PA", "-", "-", "-", 1],
-    [null, 79, "Ryan Boutilier", "Pueblo, CO", "-", "-", "-", 2],
-    [null, 901, "Lance Banks", "Belton, MO", "-", "-", "-", 3],
-    [null, 102, "Jace Wells", "Beaver, PA", "-", "-", "-", 4],
-    [null, 16, "Deagan Driskell", "Tabor, IA", "-", "-", "-", 5],
+    [1, 60, "Cornelius Tøndel", "Norway", 2, 1, "-", 2, 1],
+    [2, 800, "Mike Alessi", "Hilliard, FL", 1, 2, "-", 3, 3],
+    [3, 460, "Michael Hicks", "Fenton, MO", 1, 1, "-", 1, 7],
+    [4, 55, "Dandre Roos", "Muscatine, IA", 2, 2, "-", 10, 2],
+    [5, 151, "Carter Gordon", "Louisville, IL", 1, 3, "-", 8, 5],
+    [6, 700, "Brady Collins", "Wichita, KS", 3, 3, "-", 7, 6],
+    [7, 188, "Eddie Norred", "Rockford, IL", 2, 3, "-", 6, 8],
+    [8, 6, "Ben Nelko", "Aliquippa, PA", 3, 2, "-", 4, 10],
+    [9, 33, "Sawyer Treadwell", "Tecumseh, OK", 4, 2, "-", 12, 4],
+    [10, 3, "Cain Larson", "Ashland, WI", "DNF", 3, 1, 5, 11],
+    [11, 22, "Jayce Wolf", "Franklin, WI", 4, 1, "-", 11, 9],
+    [12, 49, "Elijah Tetzlaff", "Oconomowoc, WI", 3, 1, "-", 9, 14],
+    [13, 299, "Cayden Leidigh", "Marion, IA", 4, 3, "-", 14, 12],
+    [14, 812, "Luke Dickey", "Caldwell, TX", 7, 1, 2, 16, 13],
+    [15, 901, "Lance Banks", "Belton, MO", 5, 2, 2, 15, 15],
+    [16, 74, "Tucker Nelson", "Garnett, KS", 5, 1, 1, 13, "DNF"],
+    [null, 79, "Ryan Boutilier", "Pueblo, CO", "-", "-", "-", 1],
+    [null, 102, "Jace Wells", "Beaver, PA", "-", "-", "-", 2],
+    [null, 63, "Ryan Hadley", "Black Forest, CO", "-", "-", "-", 3],
+    [null, 16, "Deagan Driskell", "Tabor, IA", "-", "-", "-", 4],
+    [null, 267, "Myles Ilstrup", "Elk River, MN", "-", "-", "-", 5],
     [null, 127, "Ethan Edgar", "Fulton, MO", "-", "-", "-", 6],
-    [null, 63, "Ryan Hadley", "Black Forest, CO", "-", "-", "-", 7],
-    [null, 276, "Trenton Harned", "Winterset, IA", "-", "-", "-", 8],
-    [null, 959, "Axel Neff", "Slippery Rock, PA", "-", "-", "-", 9],
-    [null, 20, "Zaine Randall", "Fort Dodge, IA", "-", "-", "-", 10],
-    [null, 738, "Troy Anderson", "Tyler, TX", "-", "-", "-", 11],
-    [null, 267, "Myles Ilstrup", "Elk River, MN", "-", "-", "-", 12],
-    [null, 32, "Codee Samples", "Maypearl, TX", "-", "-", "-", 13],
-    [null, 246, "Branden Walther", "Denton, TX", "-", "-", "-", "DNS"]
+    [null, 959, "Axel Neff", "Slippery Rock, PA", "-", "-", "-", 7],
+    [null, 994, "Andrew Meyer", "Aliquippa, PA", "-", "-", "-", 8],
+    [null, 20, "Zaine Randall", "Fort Dodge, IA", "-", "-", "-", 9],
+    [null, 738, "Troy Anderson", "Tyler, TX", "-", "-", "-", 10],
+    [null, 276, "Trenton Harned", "Winterset, IA", "-", "-", "-", "DNF"]
   ]
 };
 // Series points are written by hand: they include B-main points and Head 2 Head bonus points.
 // Each row: [name, points]. Order and ties are worked out automatically.
 const SERIES={
-  title:"2026–27 Pro Points", note:"After Round 3", updated:"Dec 11, 2026", rounds:"3 of 14", final:false,
+  title:"2026–27 Pro Points", note:"After Round 4", updated:"Dec 12, 2026", rounds:"4 of 14", final:false,
   rows:[
-    ["Cain Larson", 74],
-    ["Mike Alessi", 72],
-    ["Eddie Norred", 61],
-    ["Dandre Roos", 58],
-    ["Carter Gordon", 56],
-    ["Sawyer Treadwell", 51],
-    ["Brady Collins", 50],
+    ["Mike Alessi", 96],
+    ["Cain Larson", 90],
+    ["Eddie Norred", 80],
+    ["Dandre Roos", 80],
+    ["Carter Gordon", 77],
+    ["Brady Collins", 70],
+    ["Sawyer Treadwell", 68],
+    ["Elijah Tetzlaff", 56],
+    ["Michael Hicks", 50],
     ["Hayes Edwards", 45],
     ["Ronnie Orres", 45],
-    ["Elijah Tetzlaff", 42],
+    ["Ryan Boutilier", 42],
+    ["Ben Nelko", 40],
+    ["Cornelius Tøndel", 40],
     ["Colby Lessar", 37],
     ["Kane Bollasina", 36],
-    ["Ryan Boutilier", 33],
+    ["Cayden Leidigh", 33],
+    ["Luke Dickey", 31],
+    ["Jayce Wolf", 31],
+    ["Tucker Nelson", 28],
     ["Branden Walther", 26],
-    ["Michael Hicks", 26],
-    ["Ben Nelko", 22],
+    ["Lance Banks", 25],
+    ["Myles Ilstrup", 23],
+    ["Deagan Driskell", 21],
+    ["Ryan Hadley", 21],
     ["Riley Ripper", 20],
-    ["Cayden Leidigh", 20],
-    ["Luke Dickey", 19],
-    ["Myles Ilstrup", 18],
     ["Codee Samples", 18],
-    ["Tucker Nelson", 18],
-    ["Jayce Wolf", 16],
-    ["Deagan Driskell", 15],
-    ["Cornelius Tøndel", 15],
-    ["Ryan Hadley", 14],
-    ["Lance Banks", 14],
+    ["Jace Wells", 14],
     ["Bryce McLaud", 11],
-    ["Trenton Harned", 10],
+    ["Trenton Harned", 11],
+    ["Andrew Meyer", 11],
+    ["Axel Neff", 11],
     ["Grant Hepp", 9],
-    ["Andrew Meyer", 9],
-    ["Axel Neff", 8],
-    ["Jace Wells", 6],
+    ["Ethan Edgar", 8],
+    ["Troy Anderson", 5],
     ["Jake Mason", 4],
     ["Ryan Mouton", 4],
-    ["Troy Anderson", 4],
-    ["Ethan Edgar", 4],
     ["Gavin Wayland", 2],
-    ["Zaine Randall", 1]
+    ["Zaine Randall", 2]
   ]
 };
 
@@ -1413,7 +1412,7 @@ function renderRound(){
   };
   const orow=r=>{
     const bio=bioFor(r[1],r[2]),tag=bio?"button":"div";
-    return `<${tag} class="tr"${bio?` data-bio="${riders.indexOf(bio)}"`:""} style="grid-template-columns:40px 46px 1fr 76px"><span class="pos" style="font-size:12px">–</span><span class="mini">${r[1]}</span><span class="nm"><b>${esc(r[2])}${bio?'<span class="bio">BIO →</span>':""}</b><small>${miniFlag(r[3])}${esc(r[3].toUpperCase())}</small></span><span class="mt" style="font-family:var(--f-mono);font-size:10px;text-align:center;line-height:1.35">${r[4]!=="-"?`H${r[5]} ${ord(r[4])}<br>LCQ ${ord(r[6])}`:`B MAIN<br>${typeof r[7]==="number"?ord(r[7]):r[7]==="DNS"?"DNS":"9TH+"}`}</span></${tag}>`;
+    return `<${tag} class="tr"${bio?` data-bio="${riders.indexOf(bio)}"`:""} style="grid-template-columns:40px 46px 1fr 76px"><span class="pos" style="font-size:12px">–</span><span class="mini">${r[1]}</span><span class="nm"><b>${esc(r[2])}${bio?'<span class="bio">BIO →</span>':""}</b><small>${miniFlag(r[3])}${esc(r[3].toUpperCase())}</small></span><span class="mt" style="font-family:var(--f-mono);font-size:10px;text-align:center;line-height:1.35">${r[4]!=="-"?`H${r[5]} ${ord(r[4])}<br>LCQ ${ord(r[6])}`:`B MAIN<br>${typeof r[7]==="number"?ord(r[7]):r[7]==="DNS"||r[7]==="DNF"?r[7]:"9TH+"}`}</span></${tag}>`;
   };
   resPane.innerHTML=`
   <div class="res-note"><span class="tag b">${esc(R.label.toUpperCase())} · FINAL</span><span class="mono" style="font-size:12px">${R.entries} ENTRIES</span></div>
