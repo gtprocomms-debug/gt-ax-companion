@@ -1453,7 +1453,7 @@ renderRes("round");
 
 /* ---------- sponsors ---------- */
 const SPONSORS=[["Red Line Oil","Find a dealer","https://www.redlineoil.com/where-to-buy/dealers"],["Bell Helmets","at Edwards Motorsports in Council Bluffs, IA","https://www.edwardsmotorsports.com/"],["Fox Racing","at Elway Powersports in Lincoln, NE","https://www.elwaypslincoln.com/"],["ASV Inventions","asvinventions.com","https://asvinventions.com"],["GUTS Racing","gutsracing.com","https://gutsracing.com"],["BikeGraphix","bikegraphix.com","https://bikegraphix.com"],["FMF","fmfracing.com","https://fmfracing.com"],["TrailMaster","trailmasterpowersports.com","https://trailmasterpowersports.com"],["Segway Powersports","powersports.segway.com","https://powersports.segway.com"],["ODI","Moto grips","https://www.odigrips.com/collections/moto"],["Wiseco","wiseco.com","https://wiseco.com"],["Pro-X","pro-x.com","https://pro-x.com"],["NAPA Auto Parts","napaonline.com","https://www.napaonline.com"]];
-document.getElementById("spons").innerHTML=SPONSORS.map(([n,d,u],i)=>`<a class="spon" href="${u}" target="_blank" rel="noopener"><span class="band"><i></i><i></i><i></i></span><b>${esc(n)}</b><span>${esc(d)}</span><span class="cta">VISIT <i>↗</i></span></a>`).join("");
+document.getElementById("spons").innerHTML=SPONSORS.map(([n,d,u],i)=>`<a class="spon" href="${u}" target="_blank" rel="noopener"><span class="band"><i></i><i></i><i></i></span><b>${esc(n)}</b><span>${esc(d).replace(/\./g,"<wbr>.")}</span><span class="cta">VISIT <i>↗</i></span></a>`).join("");
 
 /* ---------- AX 101 capsule ---------- */
 function sizeCapsule(){
