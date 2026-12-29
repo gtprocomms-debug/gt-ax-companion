@@ -670,7 +670,7 @@ html[data-view="home"] .sec-head{color:var(--acid)}
 .lock small{display:block;font-size:12.5px;line-height:1.2;font-weight:700;color:var(--acid)}
 .lk-p b{display:block;font-family:var(--f-head);font-weight:400;font-size:39px;line-height:.95;padding:2px .1em 0;margin-inline:-.1em}
 .lock .lk-g{background:var(--ink);padding:2px 9px 10px;font-weight:700;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lock .lk-c{background:var(--red);color:var(--ink);font-family:var(--f-wide);font-size:14px;padding:11px 9px 11px}.lk-c i{font-style:normal}
+.lock .lk-c{background:var(--red);color:var(--ink);font-family:var(--f-wide);font-size:14px;padding:11px 9px 11px}.lock .lk-c{display:flex;justify-content:space-between;padding:11px 30px 11px 10px;font-size:16px;line-height:1.1}.lk-c i{font-style:normal}
 .hq-info{position:relative;z-index:2;max-width:620px;margin:0 auto;padding:16px 16px 20px;display:grid;gap:8px;border-top:3px solid var(--acid)}
 .hq-info h1{margin:0;font-family:var(--f-wide);font-weight:400;font-size:clamp(22px,6.6vw,31px);line-height:1.12}
 .hq-info p{margin:0;font-size:16px;line-height:1.45}
@@ -856,12 +856,12 @@ setTimeout(crtOff,15000);</script>
       <div class="hq-globe">
         <canvas id="globe" aria-hidden="true"></canvas>
         <div class="hud" id="hud" aria-hidden="true"></div>
-        <a class="lock" id="lockBox" href="https://www.google.com/maps/search/?api=1&amp;query=Sandhills%20Global%20Event%20Center%2C%204100%20N%2084th%20St%2C%20Lincoln%2C%20NE%2068507" target="_blank" rel="noopener">
+        <div class="lock" id="lockBox">
           <span class="lk-h">Lincoln, Nebraska</span>
           <span class="lk-b"><img id="lockFlag" alt="Nebraska state flag" width="96" height="64"><span class="lk-p"><small>Population</small><b data-n="301,522">301,522</b></span></span>
           <span class="lk-g"><small>Sandhills Global Event Center</small><span data-n="40.8536° N, 96.6032° W">40.8536° N, 96.6032° W</span></span>
-          <span class="lk-c">Get directions <i>↗</i></span>
-        </a>
+          <span class="lk-c" role="img" aria-label="Welcome"><i>W</i><i>E</i><i>L</i><i>C</i><i>O</i><i>M</i><i>E</i></span>
+        </div>
       </div>
       <div class="hq-info"><h1>GT Arenacross race companion</h1><p>Sandhills Global Event Center, Lincoln, Nebraska. Meet the riders, follow live timing and check the points.</p></div>
       <div class="hq-hz"></div>
