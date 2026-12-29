@@ -888,6 +888,16 @@ button.tr:active,.row:active{background:var(--k2)!important;color:var(--w)!impor
 .close,.close-bar{border:3px solid var(--acid)!important}.pull span{color:var(--acid)}.pull b{color:var(--w)}
 /* keep the flag on the hometown's line */
 .tr .nm small{display:block}.tr .nm small img{display:inline-block;vertical-align:-.5px;margin-right:6px}
+/* arenacross 101: full text always shows, every slide the same height */
+.player{height:auto}
+.slide{height:var(--slideH,auto)!important;padding-bottom:20px}
+.slide.measure{height:auto!important}
+.s-photo{flex:1 0 auto;height:auto;min-height:clamp(170px,52vw,300px);max-height:none}
+.measure .s-photo{flex:none;height:clamp(170px,52vw,300px)}
+.slide .kicker,.slide .s-band{flex:none}.slide.nophoto .kicker{flex:1 0 auto}
+.slide p{flex:none;overflow:visible;padding:0}
+/* no stuck hover color after a tap on a phone */
+.ctl.step:hover{background:var(--k)}.ctl.play:hover{background:var(--acid)}
 /* points leader is red */
 .lead{--acid:#F0371E;--blue:#F0371E;--yellow:#F0371E;--mustard:#F0371E;--dim:#7A2114;--sh:#5A140B}
 .fcard.lead .art,.sheet.lead .sheet-hero .art{background:radial-gradient(60% 62% at 50% 56%,rgba(240,55,30,.72),rgba(240,55,30,.14) 72%,transparent),repeating-linear-gradient(90deg,rgba(240,55,30,.26) 0 1px,transparent 1px 22px),repeating-linear-gradient(0deg,rgba(240,55,30,.26) 0 1px,transparent 1px 22px),var(--k)}
@@ -1486,30 +1496,33 @@ const SPONSORS=[["Red Line Oil","Find a dealer","https://www.redlineoil.com/wher
 document.getElementById("spons").innerHTML=SPONSORS.map(([n,d,u],i)=>`<a class="spon" href="${u}" target="_blank" rel="noopener"><span class="band"><i></i><i></i><i></i></span><b>${esc(n)}</b><span>${esc(d).replace(/\./g,"<wbr>.")}</span><span class="cta">VISIT <i>↗</i></span></a>`).join("");
 
 /* ---------- AX 101 capsule ---------- */
-function sizeCapsule(){
-  const top=document.getElementById("top"),nav=document.querySelector(".nav");
-  const h=innerHeight-(top?top.offsetHeight:66)-(nav?nav.offsetHeight:60)-28;
-  document.documentElement.style.setProperty("--capH",Math.max(460,Math.min(720,h))+"px");
+/* one box height for all slides: measure every slide in full and use the tallest */
+let capW=0;
+function sizeCapsule(force){
+  const live=document.getElementById("scene"),w=live.clientWidth;if(!w||(w===capW&&!force))return;capW=w;
+  const t=document.createElement("div");t.setAttribute("aria-hidden","true");
+  t.style.cssText=`position:absolute;left:-9999px;top:0;visibility:hidden;width:${w}px`;live.parentNode.appendChild(t);
+  let m=0;scenes.forEach((s,k)=>{t.innerHTML=`<div class="slide measure${s.img?"":" nophoto"}">${sceneHTML(k)}</div>`;m=Math.max(m,t.firstChild.offsetHeight);});
+  t.remove();document.documentElement.style.setProperty("--slideH",Math.ceil(m)+"px");
 }
-function markOverflow(){const p=document.querySelector("#scene p");if(p)p.classList.toggle("more",p.scrollHeight>p.clientHeight+2);}
-sizeCapsule();addEventListener("resize",()=>{sizeCapsule();markOverflow();});
+addEventListener("resize",()=>sizeCapsule());
 const sceneEl=document.getElementById("scene"),track=document.getElementById("track");
 const playBtn=document.getElementById("playBtn"),playIcon=document.getElementById("playIcon");
 scenes.forEach(s=>{s.d=Math.max(7,Math.round(s.b.split(/\s+/).length/3.2)+3);});
 track.innerHTML=scenes.map((s,i)=>`<button aria-label="Slide ${i+1}: ${esc(s.t)}"><span></span></button>`).join("");
 let si=0,elapsed=0,playing=false,raf=0,last=0;
+function sceneHTML(k){
+  const s=scenes[k],title=/[.!?]$/.test(s.t)?s.t:s.t+".";
+  return `<div class="top-row"><span>SLIDE <b>${k+1}</b> OF ${scenes.length}</span><span>ARENACROSS 101</span></div>`+
+    (s.img?`<div class="s-photo"><div style="background-image:url(${s.img});background-position:${s.pos||"center"}"></div></div>`:"")+
+    `<div class="kicker">${s.g.replace('class="big"',k%3===1?'class="big alt"':'class="big"')}</div><div class="stripes s-band"><i></i><i></i><i></i></div><h3>${esc(title)}</h3><p>${esc(s.b)}</p>`;
+}
 function setScene(i,anim,dir){
   si=(i+scenes.length)%scenes.length;elapsed=0;
-  const s=scenes[si],rot=(si%2?1.4:-1.6)+"deg";
-  const title=/[.!?]$/.test(s.t)?s.t:s.t+".";
-  const g=s.g.replace('class="big"',si%3===1?'class="big alt"':'class="big"');
-  sceneEl.className="slide"+(s.img?"":" nophoto");
-  sceneEl.innerHTML=`<div class="top-row"><span>SLIDE <b>${si+1}</b> OF ${scenes.length}</span><span>ARENACROSS 101</span></div>`+
-    (s.img?`<div class="s-photo" style="--rot:${rot}"><div style="background-image:url(${s.img});background-position:${s.pos||"center"}"></div></div>`:"")+
-    `<div class="kicker">${g}</div><div class="stripes s-band"><i></i><i></i><i></i></div><h3>${esc(title)}</h3><p>${esc(s.b)}</p>`;
+  sceneEl.className="slide"+(scenes[si].img?"":" nophoto");
+  sceneEl.innerHTML=sceneHTML(si);
   if(anim){sceneEl.classList.remove("swap","back");void sceneEl.offsetWidth;sceneEl.classList.add("swap");if(dir<0)sceneEl.classList.add("back");}
   [...track.children].forEach((t,k)=>{t.className=k<si?"done":k===si?"on":"";t.style.setProperty("--p",0);});
-  requestAnimationFrame(markOverflow);
 }
 function loop(t){
   if(!playing)return;
@@ -1531,6 +1544,8 @@ let sx=null;const scr=document.getElementById("screen");
 scr.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;},{passive:true});
 scr.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)go(dx<0?1:-1);});
 setScene(0,false);
+sizeCapsule(true);document.fonts.ready.then(()=>sizeCapsule(true));
+new ResizeObserver(()=>sizeCapsule()).observe(sceneEl);
 
 /* ---------- hero photo + QR ---------- */
 
